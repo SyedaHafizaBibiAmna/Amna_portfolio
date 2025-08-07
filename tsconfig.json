@@ -21,6 +21,6 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/app/compnents/HeroSection.jsx", "src/app/compnents/Navbar.jsx", "src/app/compnents/NavLink.jsx", "src/app/page.tsx"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/app/compnents/HeroSection.tsx", "src/app/compnents/Navbar.tsx", "src/app/compnents/NavLink.tsx", "src/app/page.tsx"],
   "exclude": ["node_modules"]
 }

@@ -1,10 +1,11 @@
+"use client";
 import HeroSection from "./compnents/HeroSection";
 import Navbar from "./compnents/Navbar";
 import ProjectsSection from "./compnents/ProjectsSection";
-import EmalSection from "./compnents/EmailSection";
 import Footer from "./compnents/Footer";
 import AchievementsSection from "./compnents/AchievementsSection";
 import AboutSection from './compnents/AboutSection';
+
 
 export default function Home(){
   return(
@@ -15,7 +16,7 @@ export default function Home(){
       <AchievementsSection/>
       <AboutSection />
       <ProjectsSection/>
-      <EmalSection/>
+      
       
       </div>
     <Footer/>

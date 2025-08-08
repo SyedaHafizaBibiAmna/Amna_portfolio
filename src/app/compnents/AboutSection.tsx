@@ -1,7 +1,11 @@
 "use client";
 import React, { useTransition, useState, useEffect, useRef } from 'react';
-import lottie, { AnimationItem } from 'lottie-web';
 import TabButton from "./TabButton";
+
+// Define interface for Lottie animation instance
+interface LottieAnimation {
+  destroy(): void;
+}
 
 const AboutSection = () => {
   const [tab, setTab] = useState("skills");
@@ -9,41 +13,53 @@ const AboutSection = () => {
   const animationContainer = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let anim: AnimationItem | null = null;
-    
-    if (animationContainer.current) {
-      anim = lottie.loadAnimation({
-        container: animationContainer.current,
-        renderer: "svg",
-        loop: true,
-        autoplay: true,
-        path: "/assets/project.json" // Update this path to your animation file
-      });
-    }
+    let anim: LottieAnimation | null = null;
+    let isMounted = true;
+    const container = animationContainer.current;
+
+    const loadAnimation = async () => {
+      const lottie = await import('lottie-web');
+      if (container && isMounted) {
+        anim = lottie.default.loadAnimation({
+          container: container,
+          renderer: "svg",
+          loop: true,
+          autoplay: true,
+          path: "/assets/project.json"
+        }) as LottieAnimation;
+      }
+    };
+
+    loadAnimation();
 
     return () => {
+      isMounted = false;
       if (anim) {
         anim.destroy();
+      }
+      if (container) {
+        container.innerHTML = "";
       }
     };
   }, []);
 
-  const TAB_DATA = [
-    {
-      title: "Skills",
-      id: "skills",
-      content: (
-        <div className="space-y-4">
-          {/* Technical Skills */}
-          <div className="space-y-3">
-            <h3 className="text-lg font-semibold text-slate-100 border-b border-slate-700 pb-1">
-              Technical Skills
-            </h3>
+ const TAB_DATA = [
+  {
+    title: "Skills",
+    id: "skills",
+    content: (
+      <div className="space-y-4">
+        {/* Technical Skills */}
+        <div className="space-y-3">
+          <h3 className="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 drop-shadow-lg tracking-wide flex items-center gap-2">
+            <svg className="w-6 h-6 text-blue-400 animate-bounce" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 20v-6m0 0V4m0 10l-3-3m3 3l3-3" /></svg>
+            Technical Skills
+          </h3>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               {[
                 {name: "HTML",  color: "bg-orange-500"},
                 {name: "CSS",  color: "bg-blue-500"},
-                 {name: "Bootstrap5",  color: "bg-blue-500"},
+                {name: "Bootstrap5",  color: "bg-blue-500"},
                 {name: "TypeScript", color: "bg-sky-500"},
                 {name: "Next.js", color: "bg-slate-500"},
                 {name: "Python",  color: "bg-yellow-500"},
@@ -63,11 +79,12 @@ const AboutSection = () => {
             </div>
           </div>
 
-          {/* HR Skills */}
-          <div className="space-y-3">
-            <h3 className="text-lg font-semibold text-slate-100 border-b border-slate-700 pb-1">
-              HR Specializations
-            </h3>
+        {/* HR Skills */}
+        <div className="space-y-3">
+          <h3 className="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-400 via-teal-400 to-emerald-400 drop-shadow-lg tracking-wide flex items-center gap-2">
+            <svg className="w-6 h-6 text-green-400 animate-bounce" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 20v-6m0 0V4m0 10l-3-3m3 3l3-3" /></svg>
+            HR Specializations
+          </h3>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               {[
                 {name: "Human Resource Management", level: "Advanced", color: "bg-green-500"},
@@ -91,12 +108,13 @@ const AboutSection = () => {
     },
     {
       title: "Education",
-      id: 'education',
-      content: (
-        <div className="space-y-3">
-          <h3 className="text-lg font-semibold text-slate-100 border-b border-slate-700 pb-1">
-            Education
-          </h3>
+    id: 'education',
+    content: (
+      <div className="space-y-3">
+        <h3 className="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-blue-400 to-purple-400 drop-shadow-lg tracking-wide flex items-center gap-2">
+          <svg className="w-6 h-6 text-indigo-400 animate-bounce" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 20v-6m0 0V4m0 10l-3-3m3 3l3-3" /></svg>
+          Education
+        </h3>
           <div className="group flex items-start p-3 rounded-lg bg-slate-800/50 hover:bg-slate-800/70 transition-colors">
             <div className="flex-shrink-0 p-1.5 mt-0.5 mr-3">
               <div className="w-3 h-3 bg-indigo-500 rounded-full group-hover:bg-indigo-400 transition-colors"></div>
@@ -111,13 +129,14 @@ const AboutSection = () => {
     },
     {
       title: "Certifications",
-      id: "certifications",
-      content: (
-        <div className="space-y-4">
-          <div className="space-y-3">
-            <h3 className="text-lg font-semibold text-slate-100 border-b border-slate-700 pb-1">
-              Key Certifications
-            </h3>
+    id: "certifications",
+    content: (
+      <div className="space-y-4">
+        <div className="space-y-3">
+          <h3 className="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-purple-400 to-blue-400 drop-shadow-lg tracking-wide flex items-center gap-2">
+            <svg className="w-6 h-6 text-pink-400 animate-bounce" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 20v-6m0 0V4m0 10l-3-3m3 3l3-3" /></svg>
+            Key Certifications
+          </h3>
             <div className="group flex items-start p-3 rounded-lg bg-slate-800/50 hover:bg-slate-800/70 transition-colors">
               <div className="flex-shrink-0 p-1.5 mt-0.5 mr-3">
                 <div className="w-3 h-3 bg-blue-500 rounded-full group-hover:bg-blue-400 transition-colors"></div>
@@ -147,10 +166,11 @@ const AboutSection = () => {
             </div>
           </div>
 
-          <div className="space-y-3">
-            <h3 className="text-lg font-semibold text-slate-100 border-b border-slate-700 pb-1">
-              Professional Development
-            </h3>
+         <div className="space-y-3">
+          <h3 className="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-slate-400 via-gray-400 to-blue-400 drop-shadow-lg tracking-wide flex items-center gap-2">
+            <svg className="w-6 h-6 text-slate-400 animate-bounce" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 20v-6m0 0V4m0 10l-3-3m3 3l3-3" /></svg>
+            Professional Development
+          </h3>
             <ul className="space-y-2.5 pl-1">
               {[
                 {name: "English for Career Development", issuer: "University of Pennsylvania"},

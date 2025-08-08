@@ -1,4 +1,5 @@
 // File: C:\Bibi Amna IT Course\Portfolio\portfolio\src\app\layout.tsx
+"use client";
 import * as entry from '../../src/app/layout'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

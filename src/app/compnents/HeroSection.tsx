@@ -13,7 +13,7 @@ export const HeroSection = () => {
       setCurrentText((prev) => (prev + 1) % texts.length);
     }, 2000);
     return () => clearInterval(interval);
-  }, []);
+  }, [texts.length]);
 
   return (
     <section>
